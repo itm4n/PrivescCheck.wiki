@@ -1,6 +1,6 @@
 __Home__
 
-- [Home]()
+- [Home](.)
 
 __Vulnerabilites__
 
