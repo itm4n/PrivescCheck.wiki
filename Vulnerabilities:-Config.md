@@ -2,11 +2,11 @@
 
 ## PATH Folder permissions
 
-### Script Output
+### Description
 
 :construction: TODO :construction:
 
-### Description
+### Script Output
 
 :construction: TODO :construction:
 
@@ -20,11 +20,11 @@
 
 ## WSUS Config
 
-### Script Output
+### Description
 
 :construction: TODO :construction:
 
-### Description
+### Script Output
 
 :construction: TODO :construction:
 
@@ -38,11 +38,11 @@
 
 ## SCCM Cache Folder
 
-### Script Output
+### Description
 
 :construction: TODO :construction:
 
-### Description
+### Script Output
 
 :construction: TODO :construction:
 
