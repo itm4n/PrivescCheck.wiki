@@ -8,6 +8,8 @@ __Vulnerabilites__
     - [Binary Permissions](Vulnerabilities%3A-Services#binary-permissions)
     - [Unquoted Path](Vulnerabilities%3A-Services#unquoted-path)
 - [Applications](Vulnerabilities%3A-Applications)
+    - [Modifiable Apps](Vulnerabilities%3A-Applications#modifiable-apps)
+    - [Modifiable Startup Apps](Vulnerabilities%3A-Applications#modifiable-startup-apps)
 - [Scheduled Tasks](Vulnerabilities%3A-Scheduled%20Tasks)
 - [Credentials](Vulnerabilities%3A-Credentials)
 - [Hardening](Vulnerabilities%3A-Hardening)
