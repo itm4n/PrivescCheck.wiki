@@ -2,6 +2,10 @@
 
 ## Privileges
 
+### Description
+
+Special privileges can be associated to a user's access token. Some of these privileges can be (ab)used to gain full control over a Windows machine, by providing the ability to execute arbitrary code as SYSTEM for example. A very common scenario is when an attacker has first compromised an application running on an IIS web server. Such applications run as service accounts that are often granted impersonation privileges (`SeImpersonatePrivilege` or `SeAssignPrimaryTokenPrivilege`) by design, so they can also use such privileges to execute arbitrary code in the context of the SYSTEM account. Whether this should be considered as a vulnerability or not heavily depends on the context. Therefore, it is recommended to apply the principle of least privilege and review the token privileges that are granted to a given account and check if they are really necessary.
+
 ### Script Output
 
 ```console
@@ -19,10 +23,6 @@ Name                   State   Description
 ----                   -----   -----------
 SeImpersonatePrivilege Enabled Impersonate a client after authentication
 ```
-
-### Description
-
-Special privileges can be associated to a user's access token. Some of these privileges can be (ab)used to gain full control over a Windows machine, by providing the ability to execute arbitrary code as SYSTEM for example. A very common scenario is when an attacker has first compromised an application running on an IIS web server. Such applications run as service accounts that are often granted impersonation privileges (`SeImpersonatePrivilege` or `SeAssignPrimaryTokenPrivilege`) by design, so they can also use such privileges to execute arbitrary code in the context of the SYSTEM account. Whether this should be considered as a vulnerability or not heavily depends on the context. Therefore, it is recommended to apply the principle of least privilege and review the token privileges that are granted to a given account and check if they are really necessary.
 
 ### Exploitation
 
