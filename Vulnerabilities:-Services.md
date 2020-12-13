@@ -2,6 +2,10 @@
 
 ## SCM Permissions
 
+### Description
+
+In Windows, the Service Control Manager (SCM) is _a Remote Procedure Call (RPC) server_ that provides an interface for managing services on a Windows machine either locally or remotely (e.g.: maintain the database of installed services, start/stop services, enumerate services, etc.). Special permissions can be configured on services to allow low privilege users to manipulate them through the SCM. Although access rights such as `SERVICE_START` (i.e. "start a service"), can usually be given without any worry, other ones such as `SERVICE_CHANGE_CONFIG` (i.e. "change the configuration of a service") may have unintended consequences and allow a low privilege user to execute arbitrary code as SYSTEM.
+
 ### Script Output
 
 ```console
@@ -21,10 +25,6 @@ Status         : Stopped
 UserCanStart   : True
 UserCanRestart : True
 ```
-
-### Description
-
-In Windows, the Service Control Manager (SCM) is _a Remote Procedure Call (RPC) server_ that provides an interface for managing services on a Windows machine either locally or remotely (e.g.: maintain the database of installed services, start/stop services, enumerate services, etc.). Special permissions can be configured on services to allow low privilege users to manipulate them through the SCM. Although access rights such as `SERVICE_START` (i.e. "start a service"), can usually be given without any worry, other ones such as `SERVICE_CHANGE_CONFIG` (i.e. "change the configuration of a service") may have unintended consequences and allow a low privilege user to execute arbitrary code as SYSTEM.
 
 ### Exploitation
 
@@ -107,6 +107,10 @@ The Damn Vulnerable Windows Service service was started successfully.
 
 ## Registry Permissions
 
+### Description
+
+On Windows, the configuration of each installed service is saved in the registry under the key `HKLM\SYSTEM\CurrentControlSet\Services`. For example, if the name of a given service is `SomeService`, a registry key with the same name is created: `HKLM\SYSTEM\CurrentControlSet\Services\SomeService`, and is populated with some mandatory sub-keys and values. Since registry keys are securable objects, fine-grained access rights can be configured (in a similar way to file system folders for example). This means that low privilege users could be granted special permissions that are not present by default. Such permissions would allow low privilege users to alter the configuration of an existing service and therefore escalate their privileges.
+
 ### Script Output
 
 ```console
@@ -129,10 +133,6 @@ Status            : Stopped
 UserCanStart      : True
 UserCanRestart    : True
 ```
-
-### Description
-
-On Windows, the configuration of each installed service is saved in the registry under the key `HKLM\SYSTEM\CurrentControlSet\Services`. For example, if the name of a given service is `SomeService`, a registry key with the same name is created: `HKLM\SYSTEM\CurrentControlSet\Services\SomeService`, and is populated with some mandatory sub-keys and values. Since registry keys are securable objects, fine-grained access rights can be configured (in a similar way to file system folders for example). This means that low privilege users could be granted special permissions that are not present by default. Such permissions would allow low privilege users to alter the configuration of an existing service and therefore escalate their privileges.
 
 ### Exploitation
 
@@ -167,11 +167,11 @@ __Scenario #2__ - The current user has `AppendData/AddSubdirectory` rights
 
 ## Binary Permissions
 
-### Script Output
+### Description
 
 :construction: TODO :construction:
 
-### Description
+### Script Output
 
 :construction: TODO :construction:
 
@@ -185,11 +185,11 @@ __Scenario #2__ - The current user has `AppendData/AddSubdirectory` rights
 
 ## Unquoted Path
 
-### Script Output
+### Description
 
 :construction: TODO :construction:
 
-### Description
+### Script Output
 
 :construction: TODO :construction:
 
