@@ -4,7 +4,7 @@
 
 ### Script Output
 
-TODO
+:construction: TODO :construction:
 
 ### Description
 
@@ -12,11 +12,11 @@ According to the [documentation](https://docs.microsoft.com/en-us/windows/win32/
 
 ### Exploitation
 
-TODO
+:construction: TODO :construction:
 
 ### Remediation
 
-TODO
+:construction: TODO :construction:
 
 ## Registry Permissions
 
@@ -59,41 +59,40 @@ Exploitation depends on the rights that are reported by the script.
 
 ### Remediation
 
-TODO
+:construction: TODO :construction:
 
 ## Binary Permissions
 
 ### Script Output
 
-TODO
+:construction: TODO :construction:
 
 ### Description
 
-TODO
+:construction: TODO :construction:
 
 ### Exploitation
 
-TODO
+:construction: TODO :construction:
 
 ### Remediation
 
-TODO
+:construction: TODO :construction:
 
 ## Unquoted Path
 
 ### Script Output
 
-TODO
+:construction: TODO :construction:
 
 ### Description
 
-TODO
+:construction: TODO :construction:
 
 ### Exploitation
 
-TODO
+:construction: TODO :construction:
 
 ### Remediation
 
-TODO
-
+:construction: TODO :construction:
