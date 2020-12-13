@@ -21,6 +21,9 @@ __Vulnerabilites__
 - [Hardening](Vulnerabilities%3A-Hardening)
     - [BitLocker](Vulnerabilities%3A-Hardening#bitlocker)
 - [Config](Vulnerabilities%3A-Config)
+    - [PATH Folder Permissions](Vulnerabilities%3A-Config#path-folder-permissions)
+    - [WSUS Config](Vulnerabilities%3A-Config#wsus-config)
+    - [SCCM Cache Folder](Vulnerabilities%3A-Config#sccm-cache-folder)
 - [Updates](Vulnerabilities%3A-Updates)
 
 __Info__
