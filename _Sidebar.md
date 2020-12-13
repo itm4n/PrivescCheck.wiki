@@ -19,6 +19,7 @@ __Vulnerabilites__
     - [WinLogon](Vulnerabilities%3A-Credentials#winlogon)
     - [GPP Passwords](Vulnerabilities%3A-Credentials#gpp-passwords)
 - [Hardening](Vulnerabilities%3A-Hardening)
+    - [BitLocker](Vulnerabilities%3A-Hardening#bitlocker)
 - [Config](Vulnerabilities%3A-Config)
 - [Updates](Vulnerabilities%3A-Updates)
 
