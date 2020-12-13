@@ -1,21 +1,5 @@
 # Credentials
 
-### Script Output
-
-:construction: TODO :construction:
-
-### Description
-
-:construction: TODO :construction:
-
-### Exploitation
-
-:construction: TODO :construction:
-
-### Remediation
-
-:construction: TODO :construction:
-
 ## SAM/SYSTEM Backup Files
 
 ## Unattend Files
