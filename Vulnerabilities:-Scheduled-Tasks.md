@@ -2,11 +2,11 @@
 
 ## Binary Permissions
 
-### Script Output
+### Description
 
 :construction: TODO :construction:
 
-### Description
+### Script Output
 
 :construction: TODO :construction:
 
@@ -20,11 +20,11 @@
 
 ## Unquoted Path
 
-### Script Output
+### Description
 
 :construction: TODO :construction:
 
-### Description
+### Script Output
 
 :construction: TODO :construction:
 
