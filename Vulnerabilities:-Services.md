@@ -36,12 +36,11 @@ According to the output of the script:
 
 Exploit steps:
 
-1. __Copy a malicious executable__ to the machine (e.g.: `C:\Temp\evil.exe`) or __create a BATCH file__ (e.g.: `C:\Temp\payload.bat`)  
-2. __Stop the service__  
-3. __Change the "binary path name"__ (and the start name if necessary)  
-4. __Start the service__  
-5. __Make sure the "exploit" worked__  
-6. __Cleanup__  
+1. __Copy a malicious executable__ to the machine (e.g.: `C:\Temp\evil.exe`) or __create a BATCH file__ (e.g.: `C:\Temp\payload.bat`)
+2. __Stop the service__
+3. __Change the "binary path name"__ (and the start name if necessary)
+4. __Start the service__
+5. __Cleanup__
 
 Stop the service
 ```console
@@ -120,15 +119,15 @@ The Damn Vulnerable Windows Service service was started successfully.
 +------+-------------------------------------------------------+
 [+] Found 1 result(s).
 
-Name              : SomeService
-ImagePath         : C:\MyService\service.exe
-User              : NT AUTHORITY\LocalService
-ModifiablePath    : {Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\SomeService}
+Name              : DVWS
+ImagePath         : C:\DVWS\Vuln Service\service.exe
+User              : LocalSystem
+ModifiablePath    : {Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DVWS}
 IdentityReference : NT AUTHORITY\Authenticated Users
-Permissions       : {ReadControl, AppendData/AddSubdirectory, ReadData/ListDirectory}
-Status            : Running
+Permissions       : {ReadControl, ReadData/ListDirectory, AppendData/AddSubdirectory, WriteData/AddFile...}
+Status            : Stopped
 UserCanStart      : True
-UserCanRestart    : False
+UserCanRestart    : True
 ```
 
 ### Description
@@ -137,13 +136,30 @@ On Windows, the configuration of each installed service is saved in the registry
 
 ### Exploitation
 
-Exploitation depends on the rights that are reported by the script.
+According to the output of the script:
 
-- `WriteData/AddFile` rights - In this case, a user can simply modify the `ImagePath` and `ObjectName` values, and execute an arbitrary file as SYSTEM.
+☑️ the configuration of the `DVWS` service can be modified by the current user directly in the registry;  
+☑️ the `DVWS` service can started by the current user;  
+☑️ the `DVWS` service can restarted (i.e. it can be started and stopped) by the current user.  
 
-- `AppendData/AddSubdirectory` rights - In this case, a user can create a `Performance` sub-key and make the WMI service load a specifically crafted DLL with SYSTEM privileges as described [here](https://itm4n.github.io/windows-registry-rpceptmapper-eop/).
+__Scenario #1__ - The current user has `WriteData/AddFile` rights
 
-⚠️ In both cases, the Service Control Manager needs to load the new configuration from the registry, which means that a service restart is required. The `UserCanStart` and `UserCanRestart` values that are reported by the script are here to help you quickly see if the current user can either start or restart the service. If the current user does not have the ability to restart the service, a machine reboot will be required.
+1. __Copy a malicious executable__ to the machine (e.g.: `C:\Temp\evil.exe`) or __create a BATCH file__ (e.g.: `C:\Temp\payload.bat`)
+2. __Stop the service__
+3. __Modify the configuration__ of the service (`ImagePath` and `ObjectName` if necessary)
+4. __Start the service__
+5. __Cleanup__
+
+__Scenario #2__ - The current user has `AppendData/AddSubdirectory` rights
+
+1. __Create a Windows Performance DLL__ and copy it to the machine
+2. __Create a Performance sub-key__ and populate it with the appropriate values
+3. __Trigger the actualization of the Windows Performance Counters__ to force the WMI to load the DLL as SYSTEM
+4. __Cleanup__
+
+ℹ️ Note that, in this second scenario, the vulnerable service does not need to be restarted.
+
+:construction: TODO :construction:
 
 ### Remediation
 
