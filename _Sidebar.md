@@ -1,7 +1,7 @@
 __Vulnerabilites__
 
 - [User](Vulnerabilities%3A-User)
-    - [Privileges](Vulnerabilities%3A-User#Privileges)
+    - [Privileges](Vulnerabilities%3A-User#privileges)
 - [Services](Vulnerabilities%3A-Services)
 - [Applications](Vulnerabilities%3A-Applications)
 - [Scheduled Tasks](Vulnerabilities%3A-Scheduled%20Tasks)
