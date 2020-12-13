@@ -7,6 +7,7 @@ __Vulnerabilites__
 - [Credentials](Vulnerabilities%3A-Credentials)
 - [Hardening](Vulnerabilities%3A-Hardening)
 - [Config](Vulnerabilities%3A-Config)
+- [Updates](Vulnerabilities%3A-Updates)
 
 __Info__
 
