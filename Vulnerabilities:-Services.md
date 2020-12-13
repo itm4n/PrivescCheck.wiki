@@ -63,8 +63,37 @@ TODO
 
 ## Binary Permissions
 
+### Script Output
+
+TODO
+
+### Description
+
+TODO
+
+### Exploitation
+
+TODO
+
+### Remediation
+
 TODO
 
 ## Unquoted Path
 
+### Script Output
+
 TODO
+
+### Description
+
+TODO
+
+### Exploitation
+
+TODO
+
+### Remediation
+
+TODO
+
