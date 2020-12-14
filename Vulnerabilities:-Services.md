@@ -233,7 +233,26 @@ Cleanup
 
 ### Script Output
 
-:construction: TODO :construction:
+```console
++------+------------------------------------------------+------+
+| TEST | SERVICES > Binary Permissions                  | VULN |
++------+------------------------------------------------+------+
+| DESC | List all services and check whether the current user  |
+|      | can modify the target executable or write files in    |
+|      | its parent folder.                                    |
++------+-------------------------------------------------------+
+[*] Found 1 result(s).
+
+Name              : DVWS
+ImagePath         : C:\DVWS\Vuln Service\service.exe
+User              : LocalSystem
+ModifiablePath    : C:\DVWS\Vuln Service\service.exe
+IdentityReference : NT AUTHORITY\Authenticated Users
+Permissions       : {Delete, WriteAttributes, Synchronize, ReadControl...}
+Status            : Stopped
+UserCanStart      : True
+UserCanRestart    : True
+```
 
 ### Exploitation
 
@@ -251,7 +270,26 @@ Cleanup
 
 ### Script Output
 
-:construction: TODO :construction:
+```console
++------+------------------------------------------------+------+
+| TEST | SERVICES > Unquoted Path                       | VULN |
++------+------------------------------------------------+------+
+| DESC | List registered services and check whether any of     |
+|      | them is configured with an unquoted path that can be  |
+|      | exploited.                                            |
++------+-------------------------------------------------------+
+[*] Found 1 result(s).
+
+Name              : DVWS
+ImagePath         : C:\DVWS\Vuln Service\service.exe
+User              : LocalSystem
+ModifiablePath    : C:\DVWS
+IdentityReference : NT AUTHORITY\Authenticated Users
+Permissions       : {Delete, WriteAttributes, Synchronize, ReadControl...}
+Status            : Stopped
+UserCanStart      : True
+UserCanRestart    : True
+```
 
 ### Exploitation
 
